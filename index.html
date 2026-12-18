@@ -731,8 +731,8 @@ function setFn(el,t){
 }
 function fillGuide(){
   var c=cfg();
-  setFn($('#hHtml'),c.html||$('#htmlName').placeholder);
-  setFn($('#hFull'),c.prefix||$('#prefix').placeholder);
+  setFn($('#hHtml'),'event_YY_MM_이벤트명');
+  setFn($('#hFull'),'event_page_YY_MM_이벤트명');
   $('#hPaths').innerHTML=bannerText().split('\n').map(function(l){return l.charAt(0)==='['?'<b style="font-size:13px">'+l+'</b>':'<code>'+(c.folder?l.replace('/'+c.folder+'/','/<b>CDN폴더명</b>/'):l)+'</code>'}).join('');
   $('#gSlices').textContent=c.prefix+'_01.jpg ~ '+c.prefix+'_04.jpg';
 }
