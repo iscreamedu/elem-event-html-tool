@@ -515,7 +515,7 @@ async function commit(){
   var sig=clean.join(',');
   S.cutSig=sig;
   var b=[0].concat(clean,[H]);S.slices=[];
-  if(!S.lt||S.lt.length!==b.length-1){S.lt=[];S.ltx=[];for(var q=0;q<b.length-1;q++){S.lt.push(q===b.length-2&&b.length>2?'top':'move');S.ltx.push(false)}}
+  if(!S.lt||S.lt.length!==b.length-1){var oL=S.lt||[],oX=S.ltx||[];S.lt=[];S.ltx=[];for(var q=0;q<b.length-1;q++){var man=!!oX[q];S.lt.push(man?oL[q]:'move');S.ltx.push(man)}}
   for(var i=0;i<b.length-1;i++){
     var c=document.createElement('canvas');c.width=W;c.height=b[i+1]-b[i];
     c.getContext('2d').drawImage(S.full,0,b[i],W,c.height,0,0,W,c.height);
@@ -559,7 +559,6 @@ function renderLinkType(){
 }
 function setLinkType(type){
   var i=S.active;S.lt[i]=type;S.ltx[i]=true;
-  if(type==='move'){S.lt.forEach(function(v,k){if(k!==i&&!S.ltx[k])S.lt[k]='top'})}
   renderLinkType();updateSeg();refreshOut();
 }
 $('#ltMove').addEventListener('click',function(){setLinkType('move')});
@@ -644,6 +643,10 @@ function renderAreaList(){
     var t=TYPES[a.type]||TYPES.custom;
     var row=document.createElement('div');row.className='row';
     var coords=a.x1+','+a.y1+','+a.x2+','+a.y2;
+    var sel=document.createElement('select');sel.className='sm';
+    [['join','페이지 이동'],['top','맨 위로']].forEach(function(o){var op=document.createElement('option');op.value=o[0];op.textContent=o[1];if(a.type===o[0])op.selected=true;sel.appendChild(op)});
+    sel.addEventListener('change',function(){var t=TYPES[sel.value];a.type=sel.value;a.label=t.label;a.href=t.href;a.target=t.target;refreshOut()});
+    row.appendChild(sel);
     var code=document.createElement('code');code.className='coords';code.textContent=coords;row.appendChild(code);
     var cp=document.createElement('button');cp.type='button';cp.className='sm';cp.textContent='복사';
     cp.addEventListener('click',async function(){
@@ -662,7 +665,7 @@ function renderAreaList(){
 
 /* ---------- HTML 생성 ---------- */
 /* 링크 종류: 마지막 슬라이스의 버튼 = 맨 위로(#topimg), 나머지 = 이벤트 참여하기(#) */
-function areaLink(i){return(S.lt&&S.lt[i]==='top')?{href:'#topimg',target:''}:{href:'#',target:'_blank'}}
+function areaLink(a){return(a&&a.type==='top')?{href:'#topimg',target:''}:{href:'#',target:'_blank'}}
 function buildHtml(mark){
   var c=cfg(),base=c.base+'/'+c.folder+'/';
   var M=function(v){return mark?'\u0001'+v+'\u0002':v};
@@ -674,8 +677,8 @@ function buildHtml(mark){
     o+='    <img src="'+M(base+name)+'"'+(i===0?' id="topimg"':'')+(areas.length?' usemap="#'+map+'"':'')+' style="display: block;" border="0"/>\n';
     if(areas.length){
       o+='    <map name="'+map+'" id="'+map+'">\n';
-      var lk=areaLink(i);
       areas.forEach(function(a){
+        var lk=areaLink(a);
         o+='      <area shape="rect" coords="'+M(a.x1+','+a.y1+','+a.x2+','+a.y2)+'" href="'+esc(lk.href)+'"'+(lk.target?' target="'+lk.target+'"':'')+' />\n';
       });
       o+='    </map>\n';
@@ -695,7 +698,7 @@ function buildPreviewDoc(showAreas){
     o+='<div class="s" style="height:'+sh+'px"><img style="height:'+(sh+1)+'px" src="'+(S.urls[i]||'')+'"'+(i===0?' id="topimg"':'')+(areas.length?' usemap="#'+map+'"':'')+' border="0"/>';
     if(areas.length){
       o+='<map name="'+map+'" id="'+map+'">';
-      areas.forEach(function(a){o+='<area shape="rect" coords="'+a.x1+','+a.y1+','+a.x2+','+a.y2+'" href="'+esc(areaLink(i).href)+'" data-label="'+esc(a.label)+'" />'});
+      areas.forEach(function(a){o+='<area shape="rect" coords="'+a.x1+','+a.y1+','+a.x2+','+a.y2+'" href="'+esc(areaLink(a).href)+'" data-label="'+esc(a.label)+'" />'});
       o+='</map>';
       if(showAreas)areas.forEach(function(a){o+='<div class="ov" style="left:'+a.x1+'px;top:'+a.y1+'px;width:'+(a.x2-a.x1)+'px;height:'+(a.y2-a.y1)+'px"></div>'});
     }
