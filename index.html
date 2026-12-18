@@ -92,6 +92,7 @@ iframe{width:100%;height:520px;border:1px solid var(--line);border-radius:8px;ba
 .zipTip:hover::after{content:attr(data-tip);position:absolute;left:0;bottom:calc(100% + 7px);background:#1c2333;color:#fff;padding:6px 10px;border-radius:6px;font:400 12px/1.4 sans-serif;white-space:nowrap;z-index:20;box-shadow:0 4px 12px rgba(0,0,0,.2)}
 .tip{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:#aab4cc;color:#fff;font:700 11px/1 sans-serif;cursor:help;position:relative;vertical-align:middle;margin-left:2px}
 .tip:hover{background:var(--pri)}
+.tip.tipWrap:hover::after{white-space:pre-line;width:max-content;max-width:240px}
 .tip:hover::after{content:attr(data-tip);position:absolute;left:0;bottom:calc(100% + 7px);background:#1c2333;color:#fff;padding:6px 10px;border-radius:6px;font:400 12px/1.4 sans-serif;white-space:nowrap;z-index:20;box-shadow:0 4px 12px rgba(0,0,0,.2)}
 .guide{background:#f3f7ff;border:1px solid #c9dafd;border-radius:10px;padding:14px 18px;margin:0 0 18px}
 .guide h3{margin:0 0 8px}
@@ -247,7 +248,7 @@ h3{margin:18px 0 6px;font-size:14px}
   <div class="grid" style="margin-bottom:16px">
     <label class="f">이벤트 이미지 파일명 <span class="tip" id="exName" data-tip="" aria-label="슬라이스 파일명 예시">?</span><input type="text" id="prefix" placeholder="event_page_26_12_bookchal"></label>
     <label class="f">HTML 파일명<input type="text" id="htmlName" placeholder="event_26_12_read"></label>
-    <label class="f">CDN 폴더명<input type="text" id="folder" placeholder="261217"></label>
+    <label class="f">CDN 폴더명 <span class="tip tipWrap" data-tip="실제로 만들 CDN의 폴더명과 동일하게 지정&#10;(기본: 오늘 날짜)" aria-label="실제로 만들 CDN의 폴더명과 동일하게 지정 (기본: 오늘 날짜)">?</span><input type="text" id="folder" placeholder="261217"></label>
   </div>
   <div class="two" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
     <div>
